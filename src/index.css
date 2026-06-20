@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  /* Шрифты из макета */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-grotesk: "Manrope", "Inter", sans-serif;
+
+  /* Тёмные фоны */
+  --color-night: #0c0b0d;
+  --color-ink: #141416;
+  --color-coal: #1a1a1d;
+  --color-graphite: #232327;
+
+  /* Золото */
+  --color-gold: #c6a96b;
+  --color-gold-light: #d4ba7e;
+  --color-gold-dark: #b98a3e;
+
+  /* Светлые / бумага */
+  --color-paper: #fbfaf6;
+  --color-cream: #f4f1ea;
+  --color-sand: #e7e5e1;
+  --color-sand-2: #e6e1d8;
+
+  /* Акцент «продано» */
+  --color-maroon: #7a2f2f;
+
+  /* Серые */
+  --color-ash: #8c9196;
+  --color-ash-2: #6f6e6a;
+  --color-mist: #a8a6a1;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Якоря не прячутся под фиксированной шапкой */
+  section[id] {
+    scroll-margin-top: 88px;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-night);
+  }
+}
+
+@layer utilities {
+  /* Дисплейный заголовок с засечками */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+  }
+
+  /* Надзаголовок-«эйбрау» */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  /* Тонкая золотая линия перед эйбрау */
+  .eyebrow-line::before {
+    content: "";
+    display: inline-block;
+    width: 2rem;
+    height: 1px;
+    margin-right: 0.85rem;
+    vertical-align: middle;
+    background-color: currentColor;
+    opacity: 0.7;
+  }
+}
